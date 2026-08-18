@@ -404,7 +404,7 @@ func scanPayment(sc scanner, p *loan.Payment) error {
 }
 
 func collectPayments(rows *sql.Rows) ([]loan.Payment, error) {
-	var out []loan.Payment
+	out := make([]loan.Payment, 0)
 	for rows.Next() {
 		var p loan.Payment
 		if err := scanPayment(rows, &p); err != nil {

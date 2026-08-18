@@ -777,6 +777,9 @@ func (s *Service) ListPayments(ctx context.Context, f ListPaymentsFilter) ([]Pay
 	err := s.inTx(ctx, func(tx *sql.Tx) error {
 		var err error
 		out, err = s.store.ListPayments(ctx, tx, f)
+		if out == nil {
+			out = make([]Payment, 0)
+		}
 		return err
 	})
 	return out, err
